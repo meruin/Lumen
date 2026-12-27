@@ -132,10 +132,6 @@ export default {
   },
   win: {
     icon: '_icons/icon.ico',
-    target: ['nsis'],
-  },
-  nsis: {
-    allowToChangeInstallationDirectory: true,
-    oneClick: false,
+    target: ['dir'], // installer/build.ps1 makes the installer from this folder
   },
 }

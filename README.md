@@ -71,6 +71,8 @@ They load right away, with the sizes and reply lines you know from YouTube.
 
 ## Install
 
+![The installer](docs/setup.png)
+
 1. Download `Lumen.Setup.exe` from the [latest release](https://github.com/meruin/Lumen/releases/latest) and run it.
 2. Windows may show "Windows protected your PC", because the installer isn't signed. Choose **More info**, then **Run anyway**.
 
@@ -83,9 +85,10 @@ You need [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io).
 ```
 pnpm install
 pnpm run build
+.\installer\build.ps1 -App build\win-unpacked
 ```
 
-The installer ends up in `build`.
+The last line is for PowerShell on Windows and makes the installer in `build\installer`. The installer itself is written in C# and needs nothing extra.
 
 ## Credits and licence
 
