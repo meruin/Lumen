@@ -1,0 +1,111 @@
+.playerChapters {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background-color: var(--card-bg-color);
+  color: var(--primary-text-color);
+  cursor: default;
+}
+
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 10px;
+  padding-inline: 16px 10px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.closeButton {
+  inline-size: 32px;
+  block-size: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background-color: color-mix(in srgb, currentcolor 14%, transparent);
+}
+
+.list {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  margin: 0;
+  padding-block: 0 8px;
+  padding-inline: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.chapter {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  inline-size: 100%;
+  padding: 7px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.chapter:hover {
+  background-color: color-mix(in srgb, currentcolor 8%, transparent);
+}
+
+.chapter.current {
+  background-color: color-mix(in srgb, currentcolor 15%, transparent);
+}
+
+.thumbnail {
+  flex-shrink: 0;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  min-inline-size: 0;
+}
+
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.time {
+  padding-block: 1px;
+  padding-inline: 5px;
+  border-radius: 5px;
+  background-color: rgb(62 166 255 / 20%);
+  color: color-mix(in srgb, #3ea6ff 70%, currentcolor);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,8 @@
+/* Only keeps the space free, the loading itself is shown by the FtProgressBar below the top bar */
+.fullscreen {
+  block-size: 85vh;
+}
+
+.inline {
+  block-size: 80px;
+}

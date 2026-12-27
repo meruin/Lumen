@@ -1,0 +1,856 @@
+/* stylelint-disable selector-max-id, selector-max-compound-selectors */
+
+/*
+  The look of Lumen: frosted glass, rounded shapes and springy movements.
+  Blurring is expensive, so only surfaces that float above the content are blurred.
+*/
+
+/*************** THEME ***************/
+
+/* stylelint-disable no-descending-specificity */
+
+/* The page scrolls behind the top bar, so it uses the PageScrollbar component that starts below the bar */
+html {
+  --bars-height: 60px;
+
+  scrollbar-width: none;
+}
+
+body {
+  --app-font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --spring: linear(0, 0.36 8%, 0.72 16%, 0.95 25%, 1.05 34%, 1.06 42%, 1.02 55%, 1 70%, 1);
+  --glass-tint: color-mix(in srgb, var(--card-bg-color) 62%, transparent);
+  --glass-border: rgb(128 128 128 / 28%);
+  --glass-blur: blur(24px) saturate(170%);
+  --search-border: var(--glass-border);
+  --search-field: var(--search-bar-color);
+  --search-button: var(--secondary-card-bg-color);
+}
+
+.lumen[data-system-theme*='light'] {
+  --primary-text-color: #1c1c1e;
+  --secondary-text-color: #3a3a3c;
+  --tertiary-text-color: #6c6c70;
+  --primary-shadow-color: rgb(0 0 0 / 8%);
+  --title-color: #1c1c1e;
+  --bg-color: #f2f2f7;
+  --favorite-icon-color: #1f9d3f;
+  --card-bg-color: #fff;
+  --secondary-card-bg-color: #e9e9ee;
+  --scrollbar-color: #c7c7cc;
+  --scrollbar-color-hover: #aeaeb2;
+  --side-nav-color: #fff;
+  --side-nav-hover-color: #e4e4ea;
+  --side-nav-active-color: #d6d6dd;
+  --search-bar-color: #e9e9ee;
+  --search-border: #ccc;
+  --search-field: #fff;
+  --search-button: #f3f3f5;
+}
+
+.lumen[data-system-theme*='dark'] {
+  --primary-text-color: #f5f5f7;
+  --secondary-text-color: #d1d1d6;
+  --tertiary-text-color: #98989f;
+  --primary-shadow-color: rgb(0 0 0 / 40%);
+  --title-color: #f5f5f7;
+  --bg-color: #101014;
+  --favorite-icon-color: #30d158;
+  --card-bg-color: #1c1c21;
+  --secondary-card-bg-color: #2c2c32;
+  --scrollbar-color: #48484d;
+  --scrollbar-color-hover: #636368;
+  --side-nav-color: #1c1c21;
+  --side-nav-hover-color: #2f2f36;
+  --side-nav-active-color: #3a3a42;
+  --search-bar-color: #2a2a30;
+  --search-border: #38383d;
+  --search-field: #121214;
+  --search-button: #26262b;
+
+  color-scheme: dark;
+}
+
+/* Soft light behind the content, so that the glass has something to show */
+.lumen .app {
+  background:
+    radial-gradient(60vw 50vh at 12% 0%, color-mix(in srgb, var(--primary-color) 20%, transparent), transparent),
+    radial-gradient(55vw 55vh at 100% 100%, color-mix(in srgb, var(--accent-color) 14%, transparent), transparent),
+    var(--bg-color);
+  background-attachment: fixed;
+  min-block-size: 100vh;
+}
+
+/*************** GLASS SURFACES ***************/
+
+#app .topNav::before,
+#app .sideNav,
+#app .videoTabBar,
+#app .profileList[tabindex='-1'],
+#app .notificationPanel,
+#app .iconDropdown,
+#app .profileDropdown,
+#app .ft-input-component .list,
+#app .promptCard,
+#app .toast {
+  background-color: var(--glass-tint);
+  backdrop-filter: var(--glass-blur);
+}
+
+#app .topNav {
+  background: none;
+  box-shadow: 0 1px 0 var(--glass-border);
+
+  /* Keep clear of the window buttons, which are part of this bar */
+  padding-inline-end: calc(100vw - env(titlebar-area-width, 100vw));
+  box-sizing: border-box;
+  app-region: drag;
+}
+
+#app .topNav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+#app .topNav :is(button, a, input, .searchContainer, .profileList, .notificationPanel, .iconDropdown),
+#app .prompt,
+#app .fullWindow,
+/* The system keeps clicks on a draggable bar to itself, but they have to close what is open in the bar */
+#app .topNav:has(input:focus, [aria-expanded='true']) {
+  app-region: no-drag;
+}
+
+#app .videoTabBar {
+  box-shadow: 0 1px 0 var(--glass-border);
+}
+
+#app .topNav.topNavBarColor::before {
+  background-color: color-mix(in srgb, var(--primary-color) 80%, transparent);
+}
+
+#app .sideNav {
+  box-shadow: 1px 0 0 var(--glass-border);
+}
+
+#app .profileList[tabindex='-1'],
+#app .notificationPanel,
+#app .iconDropdown,
+#app .profileDropdown,
+#app .ft-input-component .list,
+#app .promptCard {
+  --glass-tint: color-mix(in srgb, var(--card-bg-color) 78%, transparent);
+
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 16px 48px rgb(0 0 0 / 32%);
+}
+
+#app .iconDropdown,
+#app .profileDropdown,
+#app .ft-input-component .list {
+  overflow: hidden auto;
+  border-radius: 13px;
+}
+
+#app .profileDropdown {
+  margin-block-start: 2px;
+}
+
+#app .iconDropdown .listItem,
+#app .list li {
+  margin-inline: 5px;
+  border-radius: 8px;
+}
+
+#app .iconDropdown .list {
+  padding-block: 5px;
+}
+
+/*************** MENUS AND DIALOGS ***************/
+
+@keyframes lumen-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(-6px);
+  }
+}
+
+@keyframes lumen-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+#app .profileList[tabindex='-1'],
+#app .notificationPanel {
+  transform-origin: top right;
+  animation: lumen-pop 0.32s var(--spring);
+}
+
+#app .iconDropdown,
+#app .profileDropdown {
+  animation: lumen-pop 0.26s var(--spring);
+}
+
+#app .prompt {
+  background-color: rgb(0 0 0 / 42%);
+  animation: lumen-fade 0.15s;
+}
+
+#app .promptCard {
+  padding-block: 14px 18px;
+  border-radius: 22px;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  animation: lumen-pop 0.36s var(--spring);
+}
+
+#app .toast {
+  --glass-tint: rgb(40 40 44 / 78%);
+
+  padding-block: 11px;
+  padding-inline: 20px;
+}
+
+/*************** CARDS, LISTS AND THUMBNAILS ***************/
+
+#app .ft-card,
+#app .settingsSection .sectionBody {
+  border-radius: 20px;
+}
+
+#app .ft-card:not(.promptCard) {
+  box-shadow: 0 1px 3px rgb(0 0 0 / 6%);
+}
+
+/* Big page cards would only be a frame around the content */
+#app .ft-card.card:has(.ft-list-item) {
+  background: none;
+  box-shadow: none;
+}
+
+#app .ft-list-item {
+  padding: 8px;
+  border-radius: 18px;
+  transition: background-color 0.15s;
+}
+
+#app .ft-list-item:is(:hover, :has(:focus-visible)) {
+  background-color: color-mix(in srgb, var(--primary-text-color) 11%, transparent);
+}
+
+#app .ft-list-item:active:not(:has(:is(button, input):active)) {
+  background-color: color-mix(in srgb, var(--primary-text-color) 17%, transparent);
+}
+
+#app .ft-list-item.watched:not(:hover, :has(:focus-visible)) {
+  background: none;
+}
+
+#app .ft-list-item .thumbnailLink {
+  border-radius: 12px;
+}
+
+#app .ft-list-item .thumbnailLink:hover {
+  outline: none;
+}
+
+#app .ft-list-item .title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+#app .ft-list-item .infoLine {
+  font-size: 13px;
+}
+
+#app .ft-list-item .videoDuration {
+  margin-block-end: 7px;
+  margin-inline-end: 7px;
+  padding-inline: 6px;
+  border-radius: 7px;
+  background-color: rgb(0 0 0 / 72%);
+  color: #fff;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+#app .ft-list-item .videoWatched {
+  margin: 7px;
+  padding-inline: 7px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+@media only screen and (width > 1050px) {
+  #app .recommendation.ft-list-item .thumbnailImage {
+    inline-size: clamp(150px, 14vw, 290px);
+  }
+}
+
+/* The box sticks out a little, so that the pictures line up with the heading */
+#app .recommendation.ft-list-item {
+  margin-inline: -8px;
+}
+
+#app .recommendation.ft-list-item .optionsButton {
+  margin-inline: -8px;
+}
+
+#app .recommendation.ft-list-item .info {
+  min-inline-size: 0;
+}
+
+#app .recommendation.ft-list-item .title {
+  font-size: 14px;
+}
+
+#app .bubblePadding {
+  border-radius: 16px;
+}
+
+#app .videoLayout .videoPlayer,
+#app .ftVideoPlayer {
+  border-radius: 16px;
+}
+
+#app .ftVideoPlayer:is(:fullscreen, .fullWindow),
+#app .ftVideoPlayer:is(:fullscreen, .fullWindow) .player {
+  border-radius: 0;
+}
+
+/*************** SIDE BAR ***************/
+
+#app .sideNav.opened .channelLink {
+  gap: 8px;
+}
+
+#app .sideNav .navOption,
+#app .sideNav .navChannel {
+  margin-block: 2px;
+  margin-inline: 5px;
+  border-radius: 12px;
+}
+
+#app .sideNav .navOption.router-link-exact-active {
+  background-color: color-mix(in srgb, var(--primary-color) 18%, transparent);
+  color: var(--primary-color);
+}
+
+#app .sideNav .inner {
+  scrollbar-width: none;
+}
+
+#app .sideNav:not(.opened) .navLabel {
+  font-size: 10.5px;
+}
+
+#app .sideNav hr {
+  background-color: var(--glass-border);
+}
+
+/*************** TOP BAR ***************/
+
+#app .topNav .logo {
+  gap: 8px;
+  border-radius: 12px;
+  color: inherit;
+  line-height: 40px;
+  text-decoration: none;
+}
+
+#app .topNav .logoMark {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: 8px;
+  background: radial-gradient(circle at 32% 28%, #fff 0 12%, transparent 46%), linear-gradient(140deg, #5ac8fa, #0a84ff 55%, #5e5ce6);
+}
+
+#app .topNav .logoWord {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+@media only screen and (width <= 680px) {
+  #app .topNav .logoWord {
+    display: none;
+  }
+}
+
+#app .ft-input {
+  border-radius: 12px;
+}
+
+/*************** SEARCH BAR ***************/
+
+#app .topNav .searchInput {
+  padding: 0;
+  line-height: normal;
+}
+
+#app .topNav .searchInput .inputWrapper {
+  display: flex;
+  block-size: 40px;
+}
+
+#app .topNav .searchInput .ft-input {
+  block-size: 40px;
+  margin: 0;
+  padding-block: 0;
+  padding-inline: 18px 44px;
+  border: 1px solid var(--search-border);
+  border-inline-end: 0;
+  border-radius: 40px 0 0 40px;
+  background-color: var(--search-field);
+  color: var(--primary-text-color);
+}
+
+#app .topNav .searchInput .ft-input:dir(rtl) {
+  border-radius: 0 40px 40px 0;
+}
+
+#app .topNav .searchInput .ft-input:focus {
+  border-color: #1c62b9;
+  box-shadow: inset 0 0 0 0.5px #1c62b9;
+}
+
+#app .topNav .searchInput .inputAction {
+  position: static;
+  flex-shrink: 0;
+  inline-size: 64px;
+  block-size: 40px;
+  margin: 0;
+  border: 1px solid var(--search-border);
+  border-radius: 0 40px 40px 0;
+  background-color: var(--search-button);
+  font-size: 17px;
+  opacity: 1;
+}
+
+#app .topNav .searchInput .inputAction:dir(rtl) {
+  border-radius: 40px 0 0 40px;
+}
+
+#app .topNav .searchInput .inputAction.enabled:hover {
+  background-color: var(--side-nav-active-color);
+}
+
+#app .topNav .searchInput .clearInputTextButton {
+  inset-block-start: 3px;
+  inset-inline: auto 67px;
+  margin: 0;
+}
+
+#app .topNav .searchInput:not(.inputDataPresent) .clearInputTextButton {
+  visibility: hidden;
+}
+
+#app .topNav .searchInput .list {
+  inset-block-start: 46px;
+  inline-size: calc(100% - 64px);
+  padding-block: 10px;
+}
+
+#app .topNav .searchInput .list li {
+  line-height: 34px;
+}
+
+/*************** PLAYER ***************/
+
+#app .shaka-video-container {
+  --shaka-controls-w: calc(100% - 28px);
+  --pill: rgb(0 0 0 / 42%);
+}
+
+#app .shaka-scrim-container {
+  block-size: 130px;
+  background: linear-gradient(transparent, rgb(0 0 0 / 60%));
+}
+
+#app .shaka-bottom-controls {
+  padding-block-end: 10px;
+}
+
+#app .shaka-controls-button-panel {
+  gap: 0;
+  padding-block-start: 6px;
+}
+
+#app .shaka-controls-button-panel > * {
+  transition: background-color 0.18s, opacity 0.18s, padding 0.25s, scale 0.3s var(--spring);
+  block-size: 40px;
+  opacity: 1;
+  text-shadow: none;
+}
+
+/* stylelint-disable-next-line selector-no-qualifying-type */
+#app .shaka-controls-button-panel > button:not(.shaka-current-time, .chapters-button) {
+  inline-size: 44px;
+}
+
+/* The buttons on the left are separate pills */
+#app .shaka-controls-button-panel > :is(.shaka-play-button, .shaka-mute-volume-container, .shaka-current-time, .chapters-button, .ft-shaka-skip-button) {
+  margin-inline-end: 8px;
+  border-radius: 20px;
+  background-color: var(--pill);
+}
+
+#app .shaka-controls-button-panel > .shaka-mute-volume-container .shaka-mute-button {
+  inline-size: 42px;
+  block-size: 40px;
+}
+
+#app .shaka-controls-button-panel > .shaka-mute-volume-container:hover {
+  padding-inline-end: 12px;
+}
+
+#app .shaka-controls-button-panel > .shaka-current-time {
+  padding-inline: 14px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The buttons on the right share one pill */
+#app .shaka-controls-button-panel > .shaka-spacer {
+  background: none;
+}
+
+#app .shaka-controls-button-panel > .shaka-spacer ~ * {
+  background-color: var(--pill);
+}
+
+#app .shaka-controls-button-panel > .shaka-spacer + * {
+  border-start-start-radius: 20px;
+  border-end-start-radius: 20px;
+}
+
+#app .shaka-controls-button-panel > :last-child {
+  border-start-end-radius: 20px;
+  border-end-end-radius: 20px;
+}
+
+#app .shaka-controls-button-panel > button:hover,
+#app .shaka-controls-button-panel > .shaka-mute-volume-container:hover {
+  background-color: rgb(60 60 60 / 72%);
+}
+
+#app .chapters-button {
+  inline-size: auto;
+  max-inline-size: 260px;
+  min-inline-size: 60px;
+  padding-inline: 14px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 40px;
+}
+
+#app .chapters-button-title {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#app .chapters-button-title::after {
+  content: '›';
+  margin-inline-start: 7px;
+  font-size: 17px;
+  line-height: 1;
+}
+
+#app .chapters-button[aria-expanded='true'] {
+  background-color: rgb(255 255 255 / 24%);
+}
+
+#app .shaka-seek-bar-container {
+  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.6, 1), block-size 0.12s, border-width 0.12s;
+}
+
+/* The bar gets thicker without its surroundings moving. Scaling it would also stretch the preview picture inside of it */
+#app .shaka-seek-bar-container:hover {
+  block-size: 8px;
+  border-block-width: 3px 2px;
+}
+
+/* The player calculates the height and the position of the picture from this width */
+#app .shaka-player-ui-thumbnail-image-container {
+  inline-size: 240px !important;
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 85%), 0 8px 24px rgb(0 0 0 / 50%);
+}
+
+#app .portrait-thumbnail .shaka-player-ui-thumbnail-image-container {
+  inline-size: 130px !important;
+}
+
+/* As big as the pictures are on YouTube */
+#app .ftVideoPlayer:is(:fullscreen, .fullWindow) .shaka-player-ui-thumbnail-container:not(.portrait-thumbnail) .shaka-player-ui-thumbnail-image-container {
+  inline-size: 320px !important;
+}
+
+@media only screen and (width <= 680px) {
+  #app .shaka-player-ui-thumbnail-container:not(.portrait-thumbnail) .shaka-player-ui-thumbnail-image-container {
+    inline-size: 160px !important;
+  }
+}
+
+#app .shaka-seek-bar-container .shaka-range-element::-webkit-slider-thumb {
+  background: #f03;
+  opacity: 0;
+}
+
+#app .shaka-seek-bar-container:hover .shaka-range-element::-webkit-slider-thumb {
+  opacity: 1;
+}
+
+#app :is(.shaka-overflow-menu, .shaka-settings-menu, .shaka-context-menu) {
+  transform-origin: bottom right;
+  animation: lumen-player-menu 0.26s var(--spring);
+  inset-block-end: 74px;
+  border-radius: 14px;
+  background-color: rgb(24 24 27 / 80%);
+  backdrop-filter: blur(20px) saturate(160%);
+}
+
+#app .shaka-tooltips-on > :is(.shaka-tooltip, .shaka-tooltip-status):is(:hover, :focus-visible, :active)::after {
+  border-radius: 8px;
+  background: rgb(24 24 27 / 85%);
+  font-size: 12px;
+  padding-block: 5px;
+}
+
+/* Button animations, the icons are scaled instead of the buttons because the buttons on the right share one pill */
+#app .shaka-controls-button-panel .shaka-ui-icon {
+  transition: scale 0.32s var(--spring), rotate 0.45s var(--spring);
+}
+
+#app .shaka-controls-button-panel :is(button:hover, button:focus-visible) > .shaka-ui-icon {
+  scale: 1.14;
+}
+
+#app .shaka-controls-button-panel button:active > .shaka-ui-icon {
+  scale: 0.82;
+  transition-duration: 0.08s;
+}
+
+#app .shaka-controls-button-panel > :is(.shaka-current-time, .chapters-button):active {
+  scale: 0.95;
+}
+
+#app .shaka-overflow-menu-button:hover > .shaka-ui-icon {
+  rotate: 35deg;
+}
+
+#app .shaka-overflow-menu-button[aria-expanded='true'] > .shaka-ui-icon {
+  rotate: 90deg;
+}
+
+@keyframes lumen-player-menu {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+}
+
+#app :is(.shaka-overflow-menu, .shaka-settings-menu, .shaka-context-menu) button {
+  transition: background-color 0.15s;
+}
+
+/*************** PAGE CHANGES ***************/
+
+@keyframes lumen-page {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+#app .page:not(.videoPage),
+#app [role='tabpanel'] {
+  animation: lumen-page 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Restarts every time the tab is shown, only fades because the player can fill the window */
+#app .videoPage {
+  animation: lumen-fade 0.16s ease-out;
+}
+
+/*************** BUTTONS AND SWITCHES ***************/
+
+/* Tinted glass: the color of the button only shines through */
+#app .btn,
+#app .iconButton:is(.base, .primary, .secondary, .destructive) {
+  --button-color: var(--tertiary-text-color);
+
+  border: 0;
+  border-radius: 18px;
+  background-color: color-mix(in srgb, var(--button-color) 24%, var(--card-bg-color));
+  background-image: linear-gradient(rgb(255 255 255 / 9%), transparent 70%);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--button-color) 45%, transparent), inset 0 1px 0 rgb(255 255 255 / 12%);
+  color: color-mix(in srgb, var(--button-color) 38%, var(--primary-text-color));
+  corner-shape: squircle;
+  transition: transform 0.35s var(--spring), background-color 0.18s, box-shadow 0.18s;
+}
+
+#app .btn {
+  padding-block: 11px;
+  font-family: inherit;
+  font-weight: 600;
+}
+
+#app .iconButton.primary {
+  --button-color: var(--primary-color);
+}
+
+#app .iconButton.secondary {
+  --button-color: var(--accent-color);
+}
+
+#app .iconButton.destructive {
+  --button-color: var(--destructive-color);
+}
+
+#app .btn:hover:not(:disabled),
+#app .iconButton:is(.base, .primary, .secondary, .destructive):is(:hover, .pressed, .active):not(.disabled) {
+  background-color: color-mix(in srgb, var(--button-color) 42%, var(--card-bg-color));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--button-color) 75%, transparent), inset 0 1px 0 rgb(255 255 255 / 16%);
+}
+
+#app .iconButton.favorite {
+  color: var(--favorite-icon-color);
+}
+
+#app .btn:active:not(:disabled),
+#app .iconButton:active:not(.disabled),
+#app .navButton:active {
+  transform: scale(0.95);
+}
+
+#app .ripple::after {
+  content: none;
+}
+
+#app .ftSubscribeButton .btn {
+  block-size: 40px;
+  padding-block: 0;
+  padding-inline: 18px;
+  box-sizing: border-box;
+}
+
+#app .ftSubscribeButton .hasProfileDropdownToggle {
+  border-start-end-radius: 5px;
+  border-end-end-radius: 5px;
+}
+
+#app .ftSubscribeButton .profileDropdownToggle {
+  padding-inline: 13px;
+  border-start-start-radius: 5px;
+  border-end-start-radius: 5px;
+}
+
+#app .switch-label {
+  padding-inline-start: 56px;
+}
+
+#app .switch-label::before {
+  inline-size: 44px;
+  block-size: 26px;
+  border-radius: 13px;
+  background-color: color-mix(in srgb, var(--tertiary-text-color) 42%, transparent);
+  transition: background-color 0.2s;
+}
+
+#app .switch-label::after {
+  inset-inline-start: 3px;
+  inline-size: 22px;
+  block-size: 22px;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 28%);
+  transition: transform 0.4s var(--spring);
+}
+
+#app .switch-input:checked + .switch-label::before {
+  background-color: #34c759;
+}
+
+#app .switch-input:checked + .switch-label::after {
+  background-color: #fff;
+  transform: translate(calc(18px * var(--horizontal-directionality-coefficient)), -50%);
+}
+
+#app .switch-input:focus-visible + .switch-label::before {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+#app .select-text {
+  border-radius: 12px;
+}
+
+#app .select-bar::before,
+#app .select-bar::after {
+  content: none;
+}
+
+/*************** TABS ***************/
+
+#app [role='tablist'] {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin-block: 0 16px;
+  margin-inline: auto;
+  padding: 4px;
+  border-radius: 14px;
+  background-color: var(--search-bar-color);
+  box-sizing: border-box;
+}
+
+#app [role='tablist'] .tab {
+  align-self: auto;
+  transition: background-color 0.18s, color 0.18s, box-shadow 0.18s;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 18px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#app [role='tablist'] .selectedTab {
+  background-color: var(--card-bg-color);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+}
+
+/*************** SPEED AND ACCESSIBILITY ***************/
+
+/* Skip drawing of channels that are not on the screen */
+#app .sideNav .navChannel {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 45px;
+}
+
+/* stylelint-disable-next-line selector-no-qualifying-type */
+#app :is(button, a, [role='button'], [role='option'], [role='tab']):focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app .shaka-controls-button-panel :is(*, .shaka-ui-icon) {
+    transition: none;
+  }
+
+  #app :is(.shaka-overflow-menu, .shaka-settings-menu, .shaka-context-menu),
+  #app :is(.page, [role='tabpanel'], .profileList, .notificationPanel, .iconDropdown, .promptCard) {
+    animation: none;
+  }
+}
+
+/* stylelint-enable no-descending-specificity */

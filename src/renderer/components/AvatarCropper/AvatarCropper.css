@@ -1,0 +1,35 @@
+.cropper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.preview {
+  inline-size: 260px;
+  block-size: 260px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  background-color: var(--search-bar-color);
+}
+
+.preview:active {
+  cursor: grabbing;
+}
+
+.hint {
+  margin: 0;
+  color: var(--tertiary-text-color);
+  font-size: 13px;
+}
+
+.zoom {
+  inline-size: 260px;
+  accent-color: var(--primary-color);
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+}

@@ -1,0 +1,53 @@
+.progressBar {
+  position: fixed;
+  inset-block-start: var(--bars-height);
+  inset-inline: 0;
+  z-index: 5;
+  block-size: 3px;
+  background: linear-gradient(to right, #f03 80%, #ff2791);
+  pointer-events: none;
+  transform-origin: left;
+}
+
+.progressBar:dir(rtl) {
+  transform-origin: right;
+}
+
+.loading {
+  transition: transform 0.3s ease-out;
+  animation: loading 12s cubic-bezier(0.05, 0.75, 0.1, 1) both;
+}
+
+.loading[style*='scaleX'] {
+  animation: none;
+}
+
+.done {
+  animation: done 0.45s ease-out both;
+}
+
+@keyframes loading {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(0.92);
+  }
+}
+
+@keyframes done {
+  0% {
+    transform: scaleX(0.6);
+  }
+
+  45% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}

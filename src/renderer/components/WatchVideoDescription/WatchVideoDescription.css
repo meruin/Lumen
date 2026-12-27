@@ -1,0 +1,88 @@
+.videoDescription {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-block: 12px;
+  padding-inline: 16px;
+  scroll-margin-block-start: calc(var(--bars-height) + 12px);
+}
+
+.videoDescription.canToggle {
+  cursor: pointer;
+}
+
+.videoDescription.canToggle.short:hover {
+  background-color: color-mix(in srgb, var(--primary-text-color) 6%, var(--card-bg-color));
+}
+
+.description {
+  max-inline-size: 100%;
+  margin: 0;
+  font-family: var(--app-font), 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', sans-serif;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.videoDescription:not(.short) .description {
+  cursor: auto;
+}
+
+.videoDescription.short .description {
+  max-block-size: 3lh;
+  overflow: hidden;
+}
+
+.descriptionStatus {
+  margin-block-start: 4px;
+  border-radius: 4px;
+  color: var(--title-color);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.descriptionStatus:hover {
+  text-decoration: underline;
+}
+
+.videoDescription:not(.short) .descriptionStatus {
+  margin-block-start: 16px;
+}
+
+.license {
+  margin-block: 1em;
+}
+
+.contentDisclosureSection {
+  margin-block-start: 1.5em;
+}
+
+.contentDisclosureTitle {
+  font-size: 20px;
+  font-weight: 600;
+  margin-block-end: 12px;
+}
+
+.contentDisclosureHeader {
+  font-weight: 600;
+  font-size: 15px;
+  margin-block-end: 4px;
+}
+
+.contentDisclosureBody,
+.contentDisclosureAttribution {
+  font-size: 15px;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+.contentDisclosureAttribution {
+  margin-block-start: 6px;
+}
+
+.contentDisclosureItem + .contentDisclosureItem {
+  margin-block-start: 12px;
+}

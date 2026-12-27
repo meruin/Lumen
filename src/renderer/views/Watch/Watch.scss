@@ -1,0 +1,272 @@
+/* The same proportions as on YouTube, the player never gets higher than the window */
+$columns: minmax(0, var(--player-max-width)) minmax(320px, 27.5%);
+
+@mixin dual-column-template {
+  grid-template: 'video sidebar' auto 'info sidebar' 1fr / $columns;
+}
+
+@mixin theatre-mode-template {
+  grid-template: 'video video' auto 'info sidebar' auto / minmax(0, 1fr) minmax(320px, 27.5%);
+}
+
+@mixin chapters-template {
+  grid-template: 'video chapters' auto 'info sidebar' auto / $columns;
+}
+
+@mixin single-column-template {
+  grid-template: 'video' auto 'info' auto 'sidebar' auto / minmax(0, var(--player-max-width));
+}
+
+.ageRestricted {
+  @include single-column-template;
+
+  display: inline-block;
+  max-inline-size: calc(80vh * 1.78);
+
+  @media only screen and (width >= 1051px) {
+    inline-size: 300%;
+  }
+}
+
+.premiereDate {
+  align-items: center;
+  background-color: rgb(0 0 0 / 80%);
+  border-radius: 5px;
+  inset-block-end: 12px;
+  color: #fff;
+  display: flex;
+  block-size: 60px;
+  inset-inline-start: 12px;
+  padding-block: 0;
+  padding-inline: 12px;
+  position: absolute;
+
+  .premiereIcon {
+    float: inline-start;
+    font-size: 25px;
+    margin-block: 0;
+    margin-inline: 12px;
+  }
+
+  .premiereText {
+    margin-block: 0;
+    margin-inline: 12px;
+    min-inline-size: 200px;
+
+    .premiereTextTimestamp {
+      font-size: 0.85em;
+      font-weight: bold;
+    }
+  }
+}
+
+.premiereDate.trailer {
+  margin-block-start: 8px;
+  position: static;
+}
+
+.videoLayout {
+  @include dual-column-template;
+
+  --player-max-width: max(480px, calc((100vh - var(--bars-height) - 96px) * 16 / 9));
+
+  align-items: start;
+  column-gap: 16px;
+  display: grid;
+  justify-content: center;
+
+  &.noSidebar:not(.isLoading) {
+    @include single-column-template;
+  }
+
+  /* Takes no space, so that the player appears exactly where the placeholder was */
+  .playerLoader {
+    position: absolute;
+    block-size: 0;
+  }
+
+  .playerPlaceholder {
+    grid-area: video;
+    aspect-ratio: 16 / 9;
+    inline-size: 100%;
+    max-inline-size: var(--player-max-width);
+    margin-inline: auto;
+    border-radius: 16px;
+    background-color: var(--secondary-card-bg-color);
+    opacity: 0.6;
+  }
+
+  .videoArea {
+    grid-area: video;
+
+    .videoAreaMargin {
+      margin-block: 0 16px;
+      margin-inline: 0;
+    }
+
+    .videoPlayer {
+      grid-column: 1;
+      margin-block: 0;
+      margin-inline: auto;
+      max-inline-size: var(--player-max-width);
+      position: relative;
+
+      .videoThumbnail {
+        inline-size: 100%;
+      }
+
+      .errorContainer {
+        position: absolute;
+        inset: 30px;
+        display: grid;
+        place-content: center;
+      }
+
+      .errorWrapper {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 20px;
+        padding: 10px;
+        border-radius: 20px;
+        background-color: rgb(0 0 0 / 90%);
+        color: #fff;
+      }
+
+      .errorIcon {
+        font-size: 80px;
+      }
+
+      .errorMessage {
+        margin: 0;
+      }
+
+      @media only screen and (width <= 680px) {
+        .errorContainer {
+          inset: 10px;
+        }
+
+        .errorWrapper {
+          gap: 10px;
+        }
+
+        .errorIcon {
+          font-size: 60px;
+        }
+      }
+    }
+  }
+
+  .watchVideo {
+    grid-column: 1;
+    margin-block: 0 16px;
+    margin-inline: 0;
+  }
+
+  .infoArea {
+    grid-area: info;
+    position: relative;
+    z-index: 2;
+  }
+
+  .sidebarArea {
+    grid-area: sidebar;
+    min-inline-size: 0;
+
+    @at-root .noSidebar#{&} {
+      grid-area: auto;
+    }
+  }
+
+  .watchVideoPlaylist,
+  .watchVideoSidebar,
+  .theatrePlaylist {
+    margin-block: 0 16px;
+    margin-inline: 0;
+  }
+
+  .watchVideoSidebar,
+  .watchVideoPlaylist {
+    block-size: 500px;
+  }
+
+  .watchVideoPlaylist {
+    &.isCollapsed {
+      block-size: auto;
+    }
+
+    :deep(.videoThumbnail) {
+      margin-block: auto;
+    }
+
+    @media (width <= 1050px) {
+      block-size: auto;
+    }
+  }
+
+  .watchVideoRecommendations,
+  .theatreRecommendations {
+    margin-block: 0 16px;
+    margin-inline: 0;
+  }
+
+  @media only screen and (width >= 1051px) {
+    &.useTheatreMode {
+      --player-max-width: calc((100vh - var(--bars-height) - 24px) * 16 / 9);
+
+      @include theatre-mode-template;
+    }
+  }
+
+  @media only screen and (width <= 1050px) {
+    @include single-column-template;
+  }
+
+  @media only screen and (width >= 1051px) {
+    .infoArea {
+      scroll-margin-block-start: 76px;
+    }
+  }
+
+  /* The chapters are as high as the player and take the place of the videos next to it */
+  &.chaptersOpen {
+    @include chapters-template;
+
+    .sidebarArea {
+      grid-area: sidebar;
+    }
+  }
+
+  .chaptersArea {
+    position: relative;
+    grid-area: chapters;
+    align-self: stretch;
+  }
+
+  .chaptersPanel {
+    position: absolute;
+    inset-block: 0 16px;
+    inset-inline: 0;
+  }
+
+  @media only screen and (width <= 1050px) {
+    &.chaptersOpen {
+      grid-template: 'video' auto 'chapters' auto 'info' auto 'sidebar' auto / minmax(0, var(--player-max-width));
+    }
+
+    .chaptersPanel {
+      position: static;
+      max-block-size: 340px;
+      margin-block-end: 16px;
+    }
+  }
+}
+
+.chapters-enter-active {
+  transition: opacity 0.2s, transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.chapters-enter-from {
+  opacity: 0;
+  transform: translateX(24px);
+}

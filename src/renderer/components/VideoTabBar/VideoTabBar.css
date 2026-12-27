@@ -1,0 +1,150 @@
+.videoTabBar {
+  position: sticky;
+  inset-block-start: 60px;
+  z-index: 3;
+  inline-size: 100%;
+  block-size: 42px;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+.videoTabList {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  block-size: 100%;
+  padding-inline: 8px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+}
+
+.videoTab {
+  position: relative;
+  display: flex;
+  flex: 0 1 230px;
+  align-items: center;
+  min-inline-size: 110px;
+  block-size: 34px;
+  border-radius: 11px;
+  color: var(--tertiary-text-color);
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.videoTab:hover {
+  background-color: color-mix(in srgb, var(--primary-text-color) 7%, transparent);
+}
+
+.videoTab.active {
+  background-color: color-mix(in srgb, var(--primary-text-color) 14%, transparent);
+  color: var(--primary-text-color);
+}
+
+.videoTab.isDragged {
+  z-index: 1;
+  background-color: var(--secondary-card-bg-color);
+  box-shadow: 0 6px 20px rgb(0 0 0 / 30%);
+}
+
+.videoTabButton {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  block-size: 100%;
+  padding-block: 0;
+  padding-inline: 7px 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.videoTabThumbnail {
+  flex-shrink: 0;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.videoTabTitle {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, #000 calc(100% - 16px), transparent);
+  white-space: nowrap;
+}
+
+.videoTabTitle:dir(rtl) {
+  mask-image: linear-gradient(to left, #000 calc(100% - 16px), transparent);
+}
+
+.videoTabClose {
+  flex-shrink: 0;
+  inline-size: 24px;
+  block-size: 24px;
+  margin-inline: 2px 5px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.videoTabClose:hover {
+  background-color: color-mix(in srgb, var(--primary-text-color) 16%, transparent);
+}
+
+.playingBars {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  gap: 2px;
+  block-size: 12px;
+}
+
+.playingBars i {
+  inline-size: 3px;
+  block-size: 100%;
+  border-radius: 1px;
+  background-color: var(--primary-color);
+  transform-origin: bottom;
+  animation: playing 0.9s ease-in-out infinite alternate;
+}
+
+.playingBars i:nth-child(2) {
+  animation-delay: -0.5s;
+}
+
+.playingBars i:nth-child(3) {
+  animation-delay: -0.8s;
+}
+
+@keyframes playing {
+  from {
+    transform: scaleY(0.25);
+  }
+}
+
+.videoTab-enter-active,
+.videoTab-leave-active {
+  overflow: hidden;
+  transition: flex-basis 0.2s ease-out, min-inline-size 0.2s ease-out, opacity 0.15s;
+}
+
+.videoTab-enter-from,
+.videoTab-leave-to {
+  flex-basis: 0;
+  min-inline-size: 0;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .playingBars i {
+    animation: none;
+  }
+}
