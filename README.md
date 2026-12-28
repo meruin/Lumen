@@ -2,9 +2,9 @@
 
 Lumen is a private YouTube app for Windows: no ads, no Google account, and your subscriptions stay on your PC. It is a modified version of [FreeTube](https://github.com/FreeTubeApp/FreeTube) with a frosted glass look and a watch page that feels like the YouTube website.
 
-**[Download for Windows](https://github.com/meruin/Lumen/releases/latest)** · [Watch the 70 second tour](docs/lumen-tour.mp4)
+**[Download for Windows](https://github.com/meruin/Lumen/releases/latest)**
 
-[![Tour video](docs/tour-poster.png)](docs/lumen-tour.mp4)
+https://github.com/user-attachments/assets/e179ae47-a1ef-4556-924b-3daddf570b92
 
 ## Compared with YouTube and FreeTube
 
